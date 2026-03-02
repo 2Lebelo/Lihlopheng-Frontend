@@ -6,25 +6,25 @@
 //   department: string;
 //   description: string;
 // }
-import { subject } from "@/types";
+import { Subject } from "@/types";
 
-export const mockSubjects: subject[] = [
+export const mockSubjects: Subject[] = [
   {
-    id: '1',
+    id: 1,
     code: 'CS101',
     name: 'Introduction to Computer Science',
     department: 'Computer Science',
     description: 'An introductory course covering fundamental concepts of computer science including programming, algorithms, and data structures.'
   },
   {
-    id: '2',
+    id: 2,
     code: 'MATH201',
     name: 'Calculus and Analytical Geometry',
     department: 'Mathematics',
     description: 'A comprehensive study of differential and integral calculus, including limits, derivatives, and applications in various fields.'
   },
   {
-    id: '3',
+    id: 3,
     code: 'ENG102',
     name: 'English Composition and Literature',
     department: 'English',

@@ -3,13 +3,12 @@ import { DataTable } from '@/components/refine-ui/data-table/data-table'
 import { Breadcrumb } from '@/components/refine-ui/layout/breadcrumb'
 import { ListView } from '@/components/refine-ui/views/list-view'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { DEPARTMENTS_OPTIONS } from '@/constants'
+import { DEPARTMENT_OPTIONS } from '@/constants'
 import { useTable } from '@refinedev/react-table'
 import { Search } from 'lucide-react'
-import { subject } from '@/types'
+import { Subject } from '@/types'
 import React, { useMemo, useState } from 'react'
 import { ColumnDef } from '@tanstack/react-table'
-import { get } from 'http'
 import { Badge } from '@/components/ui/badge'
 
 const SubjectsList = () => {
@@ -29,8 +28,8 @@ const SubjectsList = () => {
     { field: 'name', operator: 'contains' as const, value: searchQuery }
   ] : [];
 
-  const subjectsTable = useTable<subject>({
-    columns: useMemo<ColumnDef<subject>[]>(() => [
+  const subjectsTable = useTable<Subject>({
+    columns: useMemo<ColumnDef<Subject>[]>(() => [
       {
         id: 'code',
         accessorKey: 'code',
@@ -46,7 +45,7 @@ const SubjectsList = () => {
       },
       {
         id: 'department',
-        accessorKey: 'department',
+        accessorKey: 'department.name',
         size: 300,
         header: () => <p className='column-title'>Department</p>,
         cell: ({ getValue }) => <span className='truncate line-clamp-2'>{getValue<string>()}</span>
@@ -103,7 +102,7 @@ const SubjectsList = () => {
                   value='all'>
                   All Departments
                 </SelectItem>
-                {DEPARTMENTS_OPTIONS.map(department => (
+                {DEPARTMENT_OPTIONS.map(department => (
                   <SelectItem
                     key={department.value}
                     value={department.value}>
